@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASUS Showcase</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap'); /* Stylish futuristic font */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+        body, html {
+        overflow-y: auto !important;
+        scroll-snap-type: y mandatory;
+      }
+      section {
+        scroll-snap-align: start;
+      }
+
+    /* Background Video */
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+       /* Navbar Fix */
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.3);     /* transparent black */
+      backdrop-filter: blur(4px);      /* adds a glassy look */
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #ff003c; /* ASUS ROG red on hover */
+    }
+
+    .rog-btn {
+      font-family: 'Orbitron', sans-serif;
+      background: #ff003c;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .rog-btn:hover {
+      background: white;
+      color: #ff003c;
+      transform: scale(1.05);
+    }
+
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+    }
+
+
+    .logo img {
+      height: 35px;
+    }
+
+    /* Video Menu Styling */
+    .video-menu {
+      position: absolute;
+      bottom: 100px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      z-index: 2;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Orbitron', sans-serif;
+      text-decoration:none
+    }
+
+    .tab {
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, white, red,red,red, black, white,yellow,yellow,black,red,white);
+      background-size: 300%; /* makes the gradient wide for animation */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: moveGradient 25s linear infinite;
+    }
+
+    @keyframes moveGradient {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+
+    .tab:hover {
+      transform: scale(1.1);
+    }
+
+    .tab.active {
+      text-decoration: underline;
+    }
+
+    .divider {
+      color: white;
+    }
+
+
+   /* --- DARK THEME STYLES FOR GRANULAR PRODUCTS SECTION --- */
+  #products {
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px 50px 20px;
+    background: black;
+    color: white;
+    text-align: center;
+    gap: 4rem;
+  }
+
+  #products .intro-container {
+    max-width: 800px;
+  }
+
+  #products h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #ff003c;
+    margin-bottom: 1rem;
+  }
+
+  #products p.intro-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .product-category-row {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 3rem; /* Space between rows */
+    text-align: left;
+  }
+
+  .product-category-row h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #ff003c;
+    padding-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .showcase-card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-bottom: 3px solid #ff003c;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .showcase-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255, 0, 60, 0.4);
+  }
+
+  .showcase-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .showcase-card-content {
+    padding: 1.5rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .showcase-card-content h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .showcase-card-content p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .showcase-card-content a.btn {
+    display: inline-block;
+    background: #ff003c;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    align-self: flex-start;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+  .showcase-card-content a.btn:hover {
+    background-color: white;
+    color: #ff003c;
+  }
+
+
+     #gaming-ecosystem {
+    position: relative;
+    height: 100vh; /* Full screen */
+    background: url('https://www.asus.com/media/Odin/Websites/rog/2023/rog-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Dark overlay */
+  #gaming-ecosystem .background-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+  }
+
+  /* Content inside */
+  #gaming-ecosystem .content-container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+    color: #fff;
+    animation: fadeInUp 1.2s ease-out;
+  }
+
+  .section-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    color: #ff1744;
+    text-shadow: 0 0 20px rgba(255, 23, 68, 0.8);
+  }
+
+  .section-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.6);
+  }
+
+  /* Glowing CTA button */
+  .cta-button {
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(90deg, #ff1744, #ff4081);
+    border-radius: 40px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.7);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .cta-button:hover {
+    background: linear-gradient(90deg, #ff4081, #ff1744);
+    box-shadow: 0 0 30px rgba(255, 23, 68, 1);
+    transform: scale(1.05);
+  }
+
+  /* Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2.2rem;
+    }
+    .section-description {
+      font-size: 1rem;
+    }
+    .cta-button {
+      padding: 12px 24px;
+      font-size: 0.9rem;
+    }
+  }
+
+        /* --- Google Font (Add to <head> if not already there) --- */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+    /* --- Support Section (Enhanced) --- */
+    #support {
+        position: relative; /* Crucial for pseudo-elements and overlays */
+        height: 100vh;
+        background-color: #0a0a0a; /* A dark base color */
+        background-image: url('https://rog.asus.com/media/Support-bg.jpg'); /* Your background image */
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        color: white;
+        overflow: hidden; /* Hide overflowing pseudo-elements */
+    }
+
+    /* New: Subtle animated grid/noise texture layer */
+    #support::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05) 76%, transparent 77%, transparent);
+        background-size: 50px 50px;
+        animation: panGrid 20s linear infinite;
+        z-index: 1;
+        opacity: 0.3;
+    }
+
+    /* Upgraded: Overlay for a more refined look */
+    .support-overlay {
+        position: absolute;
+        inset: 0;
+        /* A vignette effect to focus the center */
+        background: radial-gradient(circle, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.9) 100%);
+        z-index: 2;
+    }
+
+    /* Content container */
+    .support-content {
+        position: relative;
+        z-index: 3; /* Must be above the new ::before element and overlay */
+        max-width: 800px;
+        padding: 20px;
+        animation: fadeInUp 1.2s ease-out;
+    }
+
+    /* Upgraded Title with a "breathing" glow */
+    .support-title {
+        font-size: 3rem;
+        font-weight: 900;
+        color: #ff003c;
+        text-shadow: 0 0 15px rgba(255, 0, 60, 0.7);
+        margin-bottom: 20px;
+        animation: pulseGlow 4s infinite alternate ease-in-out;
+    }
+
+    /* Upgraded Description with animation delay */
+    .support-description {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        color: #e0e0e0;
+        animation: fadeInUp 1.2s ease-out;
+        animation-delay: 0.2s; /* Stagger the animation */
+        opacity: 0; /* Start hidden for animation */
+        animation-fill-mode: forwards; /* Keep final state */
+    }
+
+    /* Upgraded Glowing CTA Button */
+    .support-button {
+        display: inline-block;
+        padding: 14px 32px;
+        font-size: 1rem;
+        font-weight: bold;
+        color: #fff;
+        background: linear-gradient(90deg, #ff003c, #c9003e);
+        border: 2px solid #ff003c;
+        border-radius: 40px;
+        text-decoration: none;
+        letter-spacing: 1px;
+        box-shadow: 0 0 15px rgba(255, 0, 60, 0.6), inset 0 0 10px rgba(255, 100, 150, 0.3);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .support-button:hover {
+        box-shadow: 0 0 35px rgba(255, 0, 60, 1), inset 0 0 15px rgba(255, 100, 150, 0.5);
+        transform: scale(1.05) translateY(-2px);
+        color: #fff;
+    }
+
+    /* --- Keyframe Animations --- */
+
+    /* Entry Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* NEW: Breathing glow effect */
+    @keyframes pulseGlow {
+        from {
+            text-shadow: 0 0 15px rgba(255, 0, 60, 0.7);
+        }
+        to {
+            text-shadow: 0 0 30px rgba(255, 0, 60, 1);
+        }
+    }
+
+    /* NEW: Animated grid texture */
+    @keyframes panGrid {
+        0% { background-position: 0 0; }
+        100% { background-position: 50px 50px; }
+    }
+
+    /* Responsive Design (Unchanged, still good) */
+    @media (max-width: 768px) {
+        .support-title { font-size: 2rem; }
+        .support-description { font-size: 1rem; }
+        .support-button { padding: 12px 24px; font-size: 0.9rem; }
+    }
+
+
+        /* --- Google Font (Add to <head> if not already there) --- */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+    /* --- Contact Section --- */
+    #contact {
+        position: relative;
+        min-height: 100vh; /* Use min-height to prevent content overflow on small screens */
+        background: url('https://rog.asus.com/media/contact-bg.jpg') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        color: white;
+        padding: 60px 20px;
+        overflow: hidden;
+    }
+
+    /* Vignette Overlay */
+    .contact-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, rgba(10, 10, 10, 0.7) 0%, rgba(5, 5, 5, 0.95) 100%);
+        z-index: 1;
+    }
+
+    /* Glassmorphism Container */
+    .contact-container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 650px;
+        padding: 40px;
+        background: rgba(15, 15, 15, 0.25); /* Semi-transparent background */
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        backdrop-filter: blur(10px); /* The "frosted glass" effect */
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* --- Typography --- */
+    .contact-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #ff003c;
+        text-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
+        margin-bottom: 15px;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .contact-description {
+        font-size: 1.1rem;
+        color: #ccc;
+        margin-bottom: 40px;
+        animation: fadeInUp 0.8s ease-out 0.2s;
+        animation-fill-mode: both; /* Keep state after animation */
+    }
+
+    /* --- Upgraded Contact Form --- */
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 30px; /* Increased gap for better spacing */
+        text-align: left;
+    }
+
+    .form-group {
+        position: relative;
+        /* Staggered animation for each form field */
+        animation: fadeInUp 0.8s ease-out;
+        animation-fill-mode: both;
+    }
+    .form-group:nth-child(1) { animation-delay: 0.4s; }
+    .form-group:nth-child(2) { animation-delay: 0.6s; }
+    .form-group:nth-child(3) { animation-delay: 0.8s; }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 1rem;
+        font-family: 'Orbitron', sans-serif;
+        color: #fff;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-group label {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.7);
+        pointer-events: none; /* Allows click-through to the input */
+        transition: all 0.3s ease;
+    }
+
+    /* The floating label magic */
+    .form-group input:focus + label,
+    .form-group textarea:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group textarea:not(:placeholder-shown) + label {
+        top: -20px;
+        font-size: 0.85rem;
+        color: #ff003c;
+    }
+
+    /* Animated Underline */
+    .form-group .underline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        width: 100%;
+        background-color: #ff003c;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.4s ease;
+    }
+
+    .form-group input:focus ~ .underline,
+    .form-group textarea:focus ~ .underline {
+        transform: scaleX(1);
+    }
+
+    /* --- Upgraded Submit Button --- */
+    .contact-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 32px;
+        font-size: 1rem;
+        font-weight: bold;
+        color: #fff;
+        background: #ff003c;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        letter-spacing: 1px;
+        box-shadow: 0 0 20px rgba(255, 0, 60, 0.7);
+        transition: all 0.3s ease-in-out;
+        margin-top: 10px;
+        animation: fadeInUp 0.8s ease-out 1s;
+        animation-fill-mode: both;
+    }
+
+    .contact-button:hover {
+        box-shadow: 0 0 35px rgba(255, 0, 60, 1);
+        transform: scale(1.05) translateY(-2px);
+    }
+
+    .contact-button svg {
+        transition: transform 0.3s ease;
+    }
+    .contact-button:hover svg {
+        transform: translateX(5px) rotate(-45deg);
+    }
+
+    /* --- Keyframe Animation --- */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* --- Responsive Design --- */
+    @media (max-width: 768px) {
+        .contact-container {
+            padding: 30px 20px;
+        }
+        .contact-title {
+            font-size: 2rem;
+        }
+        .contact-description {
+            font-size: 1rem;
+        }
+    }
+
+
+    /* Footer */
+  #site-footer {
+    background: #111;
+    color: #bbb;
+    padding: 40px 20px 20px;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    gap: 20px;
+  }
+
+  /* Brand */
+  .footer-brand h2 {
+    color: #ff003c;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-shadow: 0 0 15px rgba(255, 0, 60, 0.7);
+  }
+
+  /* Nav */
+  .footer-nav {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-nav li a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  .footer-nav li a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #ff003c;
+  }
+
+  /* Socials */
+  .footer-socials a {
+    margin: 0 8px;
+    font-size: 1.2rem;
+    color: #bbb;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  .footer-socials a:hover {
+    color: #ff003c;
+    text-shadow: 0 0 10px #ff003c;
+  }
+
+  /* Bottom */
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    font-size: 0.9rem;
+    color: #777;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-nav {
+      flex-direction: column;
+    }
+  }
+
+    /* --- Global Community Section --- */
+#global-community {
+    position: relative;
+    height: 100vh;
+    background-color: #0c0c0c; /* Darker base */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.map-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(12, 12, 12, 0.6) 0%, rgba(12, 12, 12, 0.95) 90%);
+    z-index: 1;
+}
+
+.map-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.map-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ff003c;
+    text-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
+    margin-bottom: 10px;
+}
+
+.map-description {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+/* --- World Map Styling --- */
+.world-map {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 2 / 1; /* Maintain map aspect ratio */
+}
+
+.map-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.map-pin-wrapper {
+    position: absolute;
+    inset: 0;
+}
+
+/* --- Interactive Pins --- */
+.map-pin {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #ff003c;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px 3px rgba(255, 0, 60, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.map-pin.active,
+.map-pin:hover {
+    transform: translate(-50%, -50%) scale(1.4);
+    box-shadow: 0 0 25px 8px rgba(255, 0, 60, 1);
+    animation-play-state: paused; /* Stop pulsing when active */
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px 3px rgba(255, 0, 60, 0.7); }
+    50% { box-shadow: 0 0 25px 8px rgba(255, 0, 60, 1); }
+    100% { box-shadow: 0 0 15px 3px rgba(255, 0, 60, 0.7); }
+}
+
+/* --- Information Card --- */
+.info-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 320px;
+    padding: 25px;
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    text-align: left;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 10;
+}
+
+.info-card:not(.hidden) {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.info-card h3 {
+    font-size: 1.8rem;
+    color: #ff003c;
+    margin: 0 0 5px;
+}
+
+.info-card p {
+    font-size: 1rem;
+    color: #ddd;
+    margin: 0 0 20px;
+}
+
+.featured-members h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.avatars-container {
+    display: flex;
+}
+
+.avatars-container img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    margin-left: -12px;
+    transition: transform 0.2s ease;
+}
+.avatars-container img:first-child { margin-left: 0; }
+.avatars-container img:hover { transform: translateY(-4px); }
+
+.card-cta-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #ff003c;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.card-cta-button:hover { background-color: #e60036; transform: scale(1.03); }
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.close-button:hover { color: #fff; }
+
+.hidden { display: none; } /* JS helper class */
+
+
+  </style>
+</head>
+<body>
+
+  <section id="hero" style="height:100vh; position:relative;">
+    <video autoplay muted loop class="bg-video">
+      <source src="home.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">ASUS ROG</div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#gaming">Gaming</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+      <button class="rog-btn">Join Now</button>
+    </nav>
+
+    <!-- Video Menu -->
+    <div class="video-menu">
+      <span class="tab active" onclick="switchVideo(this,'home.mp4')">Home</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'matrix.mp4')">ROG Matrix</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'strix.mp4')">ROG Strix</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'flow.mp4')">ROG Flow</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'zefurus.mp4')">ROG Zephyrus</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'falcata.mp4')">ROG Falcata</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'delta.mp4')">ROG Delta</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'keris.mp4')">ROG Keris</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'fusion.mp4')">ROG Fusion</span>
+      <span class="divider">|</span>
+      <span class="tab" onclick="switchVideo(this,'ally.mp4')">ROG Ally</span>
+    </div>
+  </section>
+
+
+   <!-- Section 2: GRANULAR PRODUCTS SECTION -->
+  <section id="products">
+    <div class="intro-container">
+      <h1>Our Flagship Products</h1>
+      <p class="intro-text">
+        Explore the latest ASUS ROG laptops, desktops, components, and gaming gear. Built for gamers, creators, and power users who demand performance.
+      </p>
+    </div>
+
+    <!-- ROW: Laptops -->
+    <div class="product-category-row"><h2>Laptops</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://press.asus.com/assets/w_1266,h_712/080cfb0d-7c06-4f1d-b4d1-b9bfb3f3af7a/ROG%20Flow%20Z13_Scenario%20rendering_01.png" alt="ROG Flow"><div class="showcase-card-content"><h3>ROG Flow</h3><p>Ultra-thin gaming devices that can travel anywhere and adapt to any scenario.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://static1.pocketnowimages.com/wordpress/wp-content/uploads/styles/xxlarge/public/2022-08/ASUS%20ROG%20Zephyrus%20Duo%2016%20Long.jpg" alt="ROG Zephyrus"><div class="showcase-card-content"><h3>ROG Zephyrus</h3><p>Stylish thin-and-light designs with exceptional performance and breathtaking displays.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://dlcdnwebimgs.asus.com/files/media/71a33ba1-1be2-44c1-9541-70b4c800abf8/v1/images/Strix_G16_KV_16x9.webp" alt="ROG Strix"><div class="showcase-card-content"><h3>ROG Strix</h3><p>Standout laptops designed for world-class performance for competitive gamers and creators.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Desktops -->
+    <div class="product-category-row"><h2>Desktops</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://i.ytimg.com/vi/drJnSukFgfY/maxresdefault.jpg" alt="ROG Strix GA35"><div class="showcase-card-content"><h3>Strix GA35</h3><p>Tournament-ready performance, primed for esports and AAA gaming.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25213103/asusoledmonitor.jpg" alt="ROG Huracan G21"><div class="showcase-card-content"><h3>Huracan G21</h3><p>A compact powerhouse with a unique, magnetically-secured folding side cover.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Phones & Handhelds -->
+    <div class="product-category-row"><h2>Phones & Handhelds</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://preporucamo.com/wp-content/uploads/2024/11/4-6-800x650.jpg" alt="ROG Phone"><div class="showcase-card-content"><h3>ROG Phone 9 PRO</h3><p>The world's most advanced gaming smartphone, packed with innovative features.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://sm.ign.com/ign_in/screenshot/default/untitled-design-2024-01-09t154728348_n1j2.jpg" alt="ROG Ally"><div class="showcase-card-content"><h3>ROG Phone * PRO</h3><p>The world's most advanced gaming smartphone, packed with innovative features.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Core Components -->
+    <div class="product-category-row"><h2>Core Components</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://i.pinimg.com/736x/61/9c/33/619c33117a63ebffe674cd1fde574d66.jpg" alt="ROG Motherboards"><div class="showcase-card-content"><h3>Motherboards</h3><p>The foundation of every elite build, offering ultimate performance and stability.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://i.ytimg.com/vi/haHP5foz8KU/hqdefault.jpg" alt="ROG Graphics Cards"><div class="showcase-card-content"><h3>Graphics Cards</h3><p>Engineered with superior cooling to unlock the full potential of modern GPUs.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://dlcdnwebimgs.asus.com/files/media/15CD2FE5-6264-4944-8D67-5E3EC233F188/v4/video/tri-fan-technology.webp  " alt="ROG Cooling"><div class="showcase-card-content"><h3>Cooling</h3><p>High-performance AIO liquid coolers that keep your CPU temps and noise levels low.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Keyboards -->
+    <div class="product-category-row"><h2>Keyboards</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://i.ytimg.com/vi/qiSotweyh2E/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDY0ynsnSXOL2ef-BXmxCvIHxy_tw" alt="ROG Strix Scope"><div class="showcase-card-content"><h3>ROG Falcata</h3><p>A compact, tenkeyless mechanical keyboard built for FPS gaming glory.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://www.canbuyornot.com/wp-content/uploads/2023/08/ROG-Azoth_1-1284x722.jpg" alt="ROG Azoth"><div class="showcase-card-content"><h3>Azoth</h3><p>A 75% wireless custom keyboard with gasket mount and three-layer dampening.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Mice -->
+    <div class="product-category-row"><h2>Mouse</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://dlcdnwebimgs.asus.com/gain/1F5AFFA6-D3DC-42CA-B37D-03DAAE123012/w750/h470/fwebp" alt="ROG Keris"><div class="showcase-card-content"><h3>Keris Wireless</h3><p>A featherweight FPS gaming mouse with tri-mode connectivity and push-fit switch sockets.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://dlcdnwebimgs.asus.com/files/media/F14CB22F-1315-4DC6-AC15-D32EA062DA0E/v1/img/joystick/digital-mode.jpg" alt="ROG Gladius"><div class="showcase-card-content"><h3>Gladius III</h3><p>Classic asymmetrical ergonomics with a 19,000 dpi sensor for unmatched accuracy.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Headphones -->
+    <div class="product-category-row"><h2>Headphones</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://dlcdnwebimgs.asus.com/files/media/beb4c7e3-5970-4fbc-889a-0d64320d67bd/v1/img/comfort/design.jpg" alt="ROG Delta S"><div class="showcase-card-content"><h3>Delta S</h3><p>High-resolution ESS 9281 with Quad DAC™ technology and an AI Noise-Canceling Mic.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://cdn.mos.cms.futurecdn.net/4QGhYEC7wTM5LwfVP6tCNb.jpg" alt="ROG Cetra"><div class="showcase-card-content"><h3>Cetra True Wireless</h3><p>Gaming earbuds with low-latency wireless connection and Active Noise Cancelation (ANC).</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+
+    <!-- ROW: Other Accessories -->
+    <div class="product-category-row"><h2>Other Accessories</h2><div class="showcase-grid">
+        <div class="showcase-card"><img src="https://dlcdnwebimgs.asus.com/files/media/67F7F069-0196-4990-BEEE-05F3D5FC8D1C/v1/img/feature/asus-aura-rgb-lighting.jpg" alt="ROG Swift Monitors"><div class="showcase-card-content"><h3>ROG Buds</h3><p>Blazing-fast refresh rates, NVIDIA® G-SYNC® processors, and HDR for elite gaming visuals.</p><a href="#" class="btn">Explore</a></div></div>
+        <div class="showcase-card"><img src="https://edgeup.asus.com/wp-content/uploads/2025/08/feature-best-gaming-router-1.jpg" alt="ROG Rapture Routers"><div class="showcase-card-content"><h3>Rapture Routers</h3><p>Tri-band gaming routers with WiFi 6, designed to eliminate lag and network latency.</p><a href="#" class="btn">Explore</a></div></div>
+    </div></div>
+  </section>
+
+    <section id="gaming-ecosystem">
+        <!-- Overlay to darken the background image and ensure text is readable -->
+        <div class="background-overlay"></div>
+
+        <div class="content-container">
+          <h1 class="section-title">Gaming Ecosystem</h1>
+          <p class="section-description">
+            Immersive experiences with ROG peripherals, esports sponsorships, and cutting-edge innovation.
+          </p>
+          <!-- A call-to-action button to engage the user -->
+          <a href="#" class="cta-button">Explore The Gear</a>
+        </div>
+      </section>
+
+
+
+  <!-- Section: Global Community Map -->
+<section id="global-community">
+  <div class="map-overlay"></div>
+  <div class="map-container">
+    <h1 class="map-title">The Republic is Global</h1>
+    <p class="map-description">Click on an active hub to see community stats and connect with gamers.</p>
+
+    <div class="world-map">
+      <!-- Inlined SVG for better styling. You can replace this with your own stylized map SVG. -->
+      <svg class="map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <path d="M500 0 C 250 100, 250 400, 500 500 C 750 400, 750 100, 500 0 Z" fill="#1a1a1a" stroke="#ff003c" stroke-width="2" vector-effect="non-scaling-stroke" />
+        <!-- Add more paths for your world map design. This is a simple placeholder shape. -->
+        <!-- For a real map, you'd use a path from a real SVG file. For example: -->
+        <image href="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" width="1000" height="500" opacity="0.4" />
+      </svg>
+
+      <!-- Interactive Pins with rich data -->
+      <div class="map-pin-wrapper">
+        <a href="#" class="map-pin" style="top: 35%; left: 22%;"
+           data-region="North America"
+           data-users="2.3M Active Gamers"
+           data-profiles="https://i.pravatar.cc/40?img=1,https://i.pravatar.cc/40?img=2,https://i.pravatar.cc/40?img=3"></a>
+
+        <a href="#" class="map-pin" style="top: 65%; left: 30%;"
+           data-region="South America"
+           data-users="980K Active Gamers"
+           data-profiles="https://i.pravatar.cc/40?img=4,https://i.pravatar.cc/40?img=5,https://i.pravatar.cc/40?img=6"></a>
+
+        <a href="#" class="map-pin" style="top: 32%; left: 51%;"
+           data-region="Europe"
+           data-users="1.8M Active Gamers"
+           data-profiles="https://i.pravatar.cc/40?img=7,https://i.pravatar.cc/40?img=8,https://i.pravatar.cc/40?img=9"></a>
+
+        <a href="#" class="map-pin" style="top: 45%; left: 75%;"
+           data-region="Asia"
+           data-users="3.1M Active Gamers"
+           data-profiles="https://i.pravatar.cc/40?img=10,https://i.pravatar.cc/40?img=11,https://i.pravatar.cc/40?img=12"></a>
+      </div>
+    </div>
+
+    <!-- The Information Card (Hidden by default) -->
+    <div id="region-info-card" class="info-card hidden">
+      <h3 id="card-region-title"></h3>
+      <p id="card-user-stats"></p>
+      <div class="featured-members">
+        <h4>Featured Members</h4>
+        <div id="card-member-avatars" class="avatars-container">
+          <!-- Avatars will be injected here by JavaScript -->
+        </div>
+      </div>
+      <a href="#" class="card-cta-button">Join Discussion</a>
+      <button id="card-close-btn" class="close-button">&times;</button>
+    </div>
+
+  </div>
+</section>
+
+   <section id="support">
+    <!-- This overlay will now be the spotlight -->
+    <div class="support-overlay"></div>
+
+    <div class="support-content">
+      <h1 class="support-title">Support & Community</h1>
+      <p class="support-description">
+        Join the Republic. Get help, drivers, and connect with millions of gamers worldwide.
+      </p>
+      <a href="#" class="support-button">Join Now</a>
+    </div>
+  </section>
+
+    <!-- Section 5: Contact Us -->
+  <section id="contact">
+    <!-- The background texture overlay -->
+    <div class="contact-background-texture"></div>
+    <!-- The main dark overlay -->
+    <div class="contact-overlay"></div>
+
+    <div class="contact-container">
+      <h1 class="contact-title">Get in Touch</h1>
+      <p class="contact-description">
+        Have questions, feedback, or need assistance? Our team is here to help you.
+      </p>
+
+      <!-- The updated form structure -->
+      <form class="contact-form">
+        <!-- Input group for Name -->
+        <div class="form-group">
+          <input type="text" id="name" name="name" required placeholder=" ">
+          <label for="name">Your Name</label>
+          <div class="underline"></div>
+        </div>
+
+        <!-- Input group for Email -->
+        <div class="form-group">
+          <input type="email" id="email" name="email" required placeholder=" ">
+          <label for="email">Your Email</label>
+          <div class="underline"></div>
+        </div>
+
+        <!-- Input group for Message -->
+        <div class="form-group">
+          <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+          <label for="message">Your Message</label>
+          <div class="underline"></div>
+        </div>
+
+        <button type="submit" class="contact-button">
+          Send Message
+          <!-- Send Icon SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+
+    <!-- Footer -->
+  <footer id="site-footer">
+    <div class="footer-container">
+      <!-- Left: Logo/Brand -->
+      <div class="footer-brand">
+        <h2>Republic of Gamers</h2>
+      </div>
+
+      <!-- Middle: Navigation -->
+      <ul class="footer-nav">
+        <li><a href="#gaming-ecosystem">Ecosystem</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Right: Socials -->
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Republic of Gamers. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+
+
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+    function switchVideo(el, src) {
+      const video = document.querySelector(".bg-video");
+
+      // Directly set video src instead of <source>
+      video.src = src;
+      video.load();
+      video.play();
+
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+      const supportSection = document.getElementById('support');
+        supportSection.addEventListener('mousemove', (e) => {
+          const { clientX, clientY } = e;
+          const { offsetWidth, offsetHeight } = supportSection;
+          // Update CSS custom properties in real-time
+          supportSection.style.setProperty('--x', `${clientX}px`);
+          supportSection.style.setProperty('--y', `${clientY}px`);
+        });
+
+
+      document.addEventListener('DOMContentLoaded', () => {
+    const pins = document.querySelectorAll('.map-pin');
+    const infoCard = document.getElementById('region-info-card');
+    const cardTitle = document.getElementById('card-region-title');
+    const cardStats = document.getElementById('card-user-stats');
+    const cardAvatars = document.getElementById('card-member-avatars');
+    const closeBtn = document.getElementById('card-close-btn');
+
+    pins.forEach(pin => {
+        pin.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            // Remove 'active' class from any other pin
+            pins.forEach(p => p.classList.remove('active'));
+            // Add 'active' class to the clicked pin
+            pin.classList.add('active');
+
+            // Get data from the clicked pin
+            const region = pin.dataset.region;
+            const users = pin.dataset.users;
+            const profiles = pin.dataset.profiles.split(',');
+
+            // Populate the card with the data
+            cardTitle.textContent = region;
+            cardStats.textContent = users;
+
+            // Clear previous avatars and create new ones
+            cardAvatars.innerHTML = '';
+            profiles.forEach(profileUrl => {
+                const img = document.createElement('img');
+                img.src = profileUrl;
+                img.alt = `${region} member`;
+                cardAvatars.appendChild(img);
+            });
+
+            // Show the card
+            infoCard.classList.remove('hidden');
+        });
+    });
+
+    // Function to close the card
+    const closeCard = () => {
+        infoCard.classList.add('hidden');
+        pins.forEach(p => p.classList.remove('active'));
+    };
+
+    // Event listeners for closing the card
+    closeBtn.addEventListener('click', closeCard);
+
+    // Optional: Close the card if clicking outside of it
+    document.addEventListener('click', (e) => {
+        if (!infoCard.contains(e.target) && ![...pins].includes(e.target)) {
+             if (!infoCard.classList.contains('hidden')) {
+                closeCard();
+             }
+        }
+    });
+});
+  </script>
+
+</body>
+</html>
+
