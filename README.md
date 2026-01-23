@@ -14,9 +14,12 @@ It is mainly intended for **visual presentation, portfolio use, or future fronte
 ## 📂 Repository Structure
 
 Asus-ROG/
+
 │
 ├── *.mp4 # Video clips showcasing ASUS ROG
+
 ├── index.html # Basic HTML page (media display)
+
 └── README.md # Project documentation
 
 
